@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package segments.v1;
+
+option go_package = "segmentsct/gen/segments/v1;segmentsv1";
+
+// Published to NATS subject "users.test_user".
+message TestUserEvent {
+  int64 user_id = 1;
+  bool is_test = 2;
+}
+
+// Published to NATS subject "users.geo".
+message GeoUserEvent {
+  int64 user_id = 1;
+  string geo = 2;
+}

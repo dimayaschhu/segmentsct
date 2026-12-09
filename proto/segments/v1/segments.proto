@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package segments.v1;
+
+option go_package = "segmentsct/gen/segments/v1;segmentsv1";
+
+service SegmentService {
+  // Saves a segment. ALREADY_EXISTS if the id is taken, INVALID_ARGUMENT for bad input.
+  rpc CreateSegment(CreateSegmentRequest) returns (CreateSegmentResponse);
+  // Users from the last RunUpdateAllSegments result. NOT_FOUND if the segment does not exist.
+  rpc GetUsersInSegment(GetUsersInSegmentRequest) returns (GetUsersInSegmentResponse);
+  // Recalculates every segment and stores the result. Synchronous.
+  // The only way to trigger a recalculation (there is no scheduler in this prototype).
+  rpc RunUpdateAllSegments(RunUpdateAllSegmentsRequest) returns (RunUpdateAllSegmentsResponse);
+}
+
+message CreateSegmentRequest {
+  int64 id = 1;
+  string name = 2;
+  // MongoDB filter for the users collection, Extended JSON, e.g. {"geo": "UA", "isTest": false}
+  string mongo_query = 3;
+}
+
+message CreateSegmentResponse {}
+
+message GetUsersInSegmentRequest {
+  int64 id = 1;
+}
+
+message GetUsersInSegmentResponse {
+  repeated int64 user_ids = 1; // ascending
+}
+
+message RunUpdateAllSegmentsRequest {}
+
+message RunUpdateAllSegmentsResponse {
+  int32 updated = 1; // number of segments recalculated successfully
+}
