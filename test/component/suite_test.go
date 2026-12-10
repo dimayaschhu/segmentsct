@@ -50,6 +50,7 @@ func TestComponent(t *testing.T) {
 		Options: &godog.Options{
 			Format:   "pretty",
 			Paths:    paths,
+			Tags:     os.Getenv("TAGS"), // e.g. TAGS=@smoke; empty means every scenario
 			Strict:   true,
 			TestingT: t,
 		},

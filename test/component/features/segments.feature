@@ -113,6 +113,7 @@ Feature: User segments
 
   # --- Who gets into a segment ---
 
+  @smoke @yasd
   Scenario Outline: Only non-test users with the segment's geo get into the segment
     When I call method "CreateSegment" with request
       """
@@ -239,6 +240,7 @@ Feature: User segments
       {"user_ids": [101]}
       """
 
+  @smoke
   Scenario: A user who changes geo moves to the other segment after recalculation
     When I call method "CreateSegment" with request
       """

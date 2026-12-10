@@ -23,7 +23,7 @@ run:
 test-unit:
 	go test ./internal/...
 
-.PHONY: up down test-component demo
+.PHONY: up down test-component test-smoke demo
 
 # Starts NATS and MongoDB and waits until they are ready.
 up:
@@ -35,6 +35,10 @@ down:
 # Component tests (Godog) against the real NATS and MongoDB. Run `make up` first.
 test-component:
 	go test ./test/component/... -count=1
+
+# Only the scenarios tagged @smoke (the top ones; CI runs this). The rest are run by hand.
+test-smoke:
+	TAGS=@smoke go test ./test/component/... -count=1
 
 # Live demo scenarios (test/component/demo): they pause so you can look into MongoDB.
 demo:
